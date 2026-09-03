@@ -23,6 +23,10 @@
                     role="tab">扮演者本人</button>
             </li>
             <li class="nav-item" role="presentation">
+                <button class="nav-link" id="server17-tab" data-bs-toggle="tab" data-bs-target="#server17" type="button"
+                    role="tab">魔法學院Magic Academy</button>
+            </li>
+            <li class="nav-item" role="presentation">
                 <button class="nav-link" id="server16-tab" data-bs-toggle="tab" data-bs-target="#server16" type="button"
                     role="tab">AlphaG 3.0</button>
             </li>
@@ -113,42 +117,45 @@
                 <h5 class="mt-4"><i class="fas fa-external-link-alt"></i> 快速連結</h5>
                 <div class="row g-3 mb-4">
                     <div class="col-md-6">
-                        <a href="https://www.twitch.tv/capricornxiang" target="_blank" class="btn btn-primary btn-block w-100">
+                        <a href="https://www.twitch.tv/capricornxiang" target="_blank"
+                            class="btn btn-primary btn-block w-100">
                             <i class="fab fa-twitch"></i> 前往 Twitch 直播
                         </a>
                     </div>
                     <div class="col-md-6">
-                        <a href="https://discord.gg/KweeuFJPyn" target="_blank" class="btn btn-info btn-block w-100 text-white">
+                        <a href="https://discord.gg/KweeuFJPyn" target="_blank"
+                            class="btn btn-info btn-block w-100 text-white">
                             <i class="fab fa-discord"></i> 加入 Discord 頻道
                         </a>
                     </div>
                 </div>
-                
+
                 <hr class="my-4">
-            <h5 class="mt-4"><i class="fas fa-external-link-alt"></i> 輔助扮演</h5>
-            <div class="row g-3 mb-4">
-                <div class="col-md-3">
-                    <button id="injuryGuideBtn" class="btn btn-success btn-block w-100">
-                        <i class="fas fa-stretcher"></i> 大眾傷勢 SOP
-                    </button>
+                <h5 class="mt-4"><i class="fas fa-external-link-alt"></i> 輔助扮演</h5>
+                <div class="row g-3 mb-4">
+                    <div class="col-md-3">
+                        <button id="injuryGuideBtn" class="btn btn-success btn-block w-100">
+                            <i class="fas fa-stretcher"></i> 大眾傷勢 SOP
+                        </button>
+                    </div>
+                    <div class="col-md-3">
+                        <button id="medSearchBtn" class="btn btn-warning btn-block w-100">
+                            <i class="fas fa-pills"></i> 臨床藥物查詢
+                        </button>
+                    </div>
+                    <div class="col-md-3">
+                        <button id="caseAssistantBtn" class="btn btn-primary btn-block w-100">
+                            <i class="fas fa-file-medical"></i> 病例小助手
+                        </button>
+                    </div>
+                    <div class="col-md-3">
+                        <button id="termWikiBtn" class="btn btn-info btn-block w-100"
+                            style="color: white; background-color: #17a2b8;">
+                            <i class="fas fa-book-medical"></i> 醫療術語百科
+                        </button>
+                    </div>
                 </div>
-                <div class="col-md-3">
-                    <button id="medSearchBtn" class="btn btn-warning btn-block w-100">
-                        <i class="fas fa-pills"></i> 臨床藥物查詢
-                    </button>
-                </div>
-                <div class="col-md-3">
-                    <button id="caseAssistantBtn" class="btn btn-primary btn-block w-100">
-                        <i class="fas fa-file-medical"></i> 病例小助手
-                    </button>
-                </div>
-                <div class="col-md-3">
-                    <button id="termWikiBtn" class="btn btn-info btn-block w-100" style="color: white; background-color: #17a2b8;">
-                        <i class="fas fa-book-medical"></i> 醫療術語百科
-                    </button>
-                </div>
-            </div>
-            
+
                 <h5 class="mt-4">🎮 目前活躍伺服器：</h5>
                 <ul class="list-group mb-4">
                     <li class="list-group-item d-flex justify-content-between align-items-center">
@@ -189,16 +196,24 @@
                         </thead>
                         <tbody>
                             <tr>
+                                <td>魔法學院Magic Academy</td>
+                                <td>凱文．諾瓦克</td>
+                                <td>毒蛇魔法師</td>
+                                <td><span class="text-primary">上課中</span></td>
+                            </tr>
+                            <tr>
                                 <td>AlphaG 3.0</td>
                                 <td>凱文．諾瓦克</td>
                                 <td>副院長</td>
-                                <td><span class="text-info">去北極旅遊後回家鄉</span><span class="badge bg-secondary">殺青</span></td>
+                                <td><span class="text-info">去北極旅遊後回家鄉</span><span class="badge bg-secondary">殺青</span>
+                                </td>
                             </tr>
                             <tr>
                                 <td>SpotLight</td>
                                 <td>黃曉翔</td>
                                 <td>專科醫生</td>
-                                <td><span class="text-primary">值勤中</span></td>
+                                <td><span class="text-danger">末日生存中</span><span class="badge bg-secondary">殺青</span>
+                                </td>
                             </tr>
                             <tr>
                                 <td>神秘小鎮</td>
@@ -222,7 +237,8 @@
                                 <td>這不是我熟悉的RP</td>
                                 <td>黃曉翔</td>
                                 <td>醫護 - 主任</td>
-                                <td><span class="text-info">與咪嚕苦回老家養病</span><span class="badge bg-secondary">殺青</span></td>
+                                <td><span class="text-info">與咪嚕苦回老家養病</span><span class="badge bg-secondary">殺青</span>
+                                </td>
                             </tr>
                             <tr>
                                 <td>桃源奇境2.0</td>
@@ -246,7 +262,8 @@
                                 <td>殭屍跟我有個約會（佰安續章）</td>
                                 <td>黃曉翔</td>
                                 <td>X-wing 指揮官</td>
-                                <td><span class="text-info">與阿鳥前往莊園</span><span class="badge bg-secondary">殺青</span></td>
+                                <td><span class="text-info">與阿鳥前往莊園</span><span class="badge bg-secondary">殺青</span>
+                                </td>
                             </tr>
                             <tr>
                                 <td>佰安市</td>
@@ -288,6 +305,43 @@
                     </table>
                 </div>
             </div>
+            <div class="tab-pane fade" id="server17" role="tabpane17">
+                <h3>魔法學院Magic Academy</h3>
+                <div class="card mb-4 flex-md-row shadow-sm h-md-250">
+                    <div class="col-md-4">
+                        <img class="bd-placeholder-img card-img-left img-fluid" src="./img/Magic/Kevin.png" alt="小翔">
+                    </div>
+                    <div class="col-md-8 p-3 d-flex flex-column">
+                        <strong class="mb-2 text-primary">凱文·諾瓦克 - 毒蛇魔法師</strong>
+                    <p class="mb-auto">
+                        <strong>年齡：</strong>18 歲<br>
+                    
+                        <strong>身份：</strong>魔法學院一年級新生 / 諾瓦克純血醫療世家長子
+                    
+                        <hr>
+                    
+                        <strong>【背景故事】</strong>
+                    
+                        出身於聲名顯赫的古老純血醫療魔法世家，諾瓦克家族世代以出神入化的治癒法術受人尊崇。作為頂著耀眼紅髮的家族長子，凱文從小耳濡目染，看著長輩救死扶傷，心中早早種下了「幫助他人」的信念。
+                    
+                        十八歲成年禮那天，他體內的「源核」覺醒出帶有結構解析與魔力干涉的冷灰銀色。雖然源核特性比起傳統治癒更偏向戰術控制，但他並未放棄熱愛助人的初衷。他毅然進入魔法學院，希望能將家傳醫療知識與戰術魔法相結合，成為一個能隨時伸出援手、保護身邊所有人的強大後盾。
+                    
+                        <hr>
+                    
+                        <strong>【角色性格】</strong>
+                    
+                        <strong>熱心助人：</strong>天性溫暖且富有正義感，看到有人遇到困難或受傷時，身體總是比大腦先一步行動。無論是幫忙同學補習魔力控制，還是處理路人的輕微擦傷，他都樂此不疲。<br><br>
+                    
+                        <strong>護短且講義氣：</strong>只要被他認可為朋友，他就會毫無保留地照顧對方。面對威脅時會毫不猶豫地擋在朋友身前，用自己的魔法與醫療知識為大家保駕護航。
+                    </p>
+                    </div>
+                </div>
+
+                <h5 class="mt-4">RP 回憶：</h5>
+                <div class="row g-3">
+                    
+                </div>
+            </div>
             <div class="tab-pane fade" id="server16" role="tabpane16">
                 <h3>AlphaG 3.0</h3>
                 <div class="card mb-4 flex-md-row shadow-sm h-md-250">
@@ -297,18 +351,19 @@
                     <div class="col-md-8 p-3 d-flex flex-column">
                         <strong class="mb-2 text-primary">凱文·諾瓦克 - 副院長</strong>
                         <p class="mb-auto">
-                            在洛聖都這座被霓虹與血色浸染的城市裡，凱文·諾瓦克（Kevin Novak）是個極具色彩的人物。身為洛聖都醫療中心的副院長，他身上那件燙得筆挺的白大褂，總遮不住內裡那股混雜著機油、萬寶路與深焙拿鐵的硬派氣息。
-                            
+                            在洛聖都這座被霓虹與血色浸染的城市裡，凱文·諾瓦克（Kevin
+                            Novak）是個極具色彩的人物。身為洛聖都醫療中心的副院長，他身上那件燙得筆挺的白大褂，總遮不住內裡那股混雜著機油、萬寶路與深焙拿鐵的硬派氣息。
+
                             凱文最廣為人知的特點，莫過於那頭如火焰般張揚的紅髮，以及背後那個聽起來略顯滑稽的綽號——「番茄醬」。那起源於他在紐約醫學院實習的一段荒謬往事：一名神智不清的病患在混亂中抓住了他，口中喊著想吃漢堡，接著便對著凱文的紅髮當作番茄醬一頓舔舐。這樁糗事在同僚間瘋傳，但凱文不僅不反感，反而挺喜歡這個名字。對他而言，胸腔外科醫師的手術服上永遠不缺血色，而「番茄醬」聽起來就像是某種在戰場上洗鍊過的幽默勳章，代表著他在救人性命時，早已跨越了那條關於尊嚴與潔癖的虛榮線。
-                            
+
                             身為1996年平安夜出生的摩羯座，凱文擁有近乎偏執的冷靜與責任感。他在專業領域是個不折不扣的瘋子，主攻胸腔外科，尤其擅長在那些被子彈或鋼筋撕裂的胸膛裡尋找生機。
-                            
+
                             下班後的凱文，會瞬間切換成另一個靈魂。他會跨上那台轟鳴的重機，在洛聖都的海岸線疾馳，唯有引擎的震動與指間燃燒的香菸，能讓他從副院長的行政壓力中短暫抽離。而他唯一的軟肋，是小他兩歲的妹妹夏莉。
-                            
+
                             夏莉說話直白，腦袋轉速偶爾會「卡殼」，但在凱文眼裡，那是這汙濁世界裡難得的純粹。儘管夏莉主修外科，他仍默許並支持她接觸身心科，因為他知道，在洛聖都，救一個人的肺容易，但醫一個人的心很難。
                     </div>
                 </div>
-            
+
                 <h5 class="mt-4">RP 回憶：</h5>
                 <div class="row g-3">
                     <div class="col-md-4">
@@ -397,25 +452,101 @@
                 <h3>SpotLight</h3>
                 <div class="card mb-4 flex-md-row shadow-sm h-md-250">
                     <div class="col-md-4">
-                        <img class="bd-placeholder-img card-img-left img-fluid" src="./img/SpotLight/image2.png" alt="小翔">
+                        <img class="bd-placeholder-img card-img-left img-fluid" src="./img/SpotLight/image2.png"
+                            alt="小翔">
                     </div>
                     <div class="col-md-8 p-3 d-flex flex-column">
                         <strong class="mb-2 text-primary">黃曉翔 - 督導</strong>
                         <p class="mb-auto">
-                        在洛聖都醫院那冰冷的長廊中，黃曉翔總是帶著尖銳的偏見注視著同事夏雨珊。對他而言，夏家經營的醫院是害死母親的兇手，他深信那家人毫無醫德，甚至故意隱瞞母親術中的藥物不適。帶著這份恨意，他化身為最嚴苛的監督者，處處刁難夏雨珊，試圖拆穿對方專業外表下的「偽善」。
-                        
-                        然而，一座維持十年的仇恨堡壘，卻在整理父親遺物時徹底崩塌。黃曉翔翻出了一份勾選「無家族病史」的告知書與鉅額保險單，真相如冷水澆頭：母親並非死於醫療疏失，而是死於家族遺傳的惡性高熱。為了詐領保險金，父親刻意對醫生隱匿了這項致命風險，讓手術台成了合法的行刑場。
-                        
-                        醫德敗壞的從非夏家醫院，而是玩弄人性與專業的親生父親。看著在急診室揮汗救人的夏雨珊，黃曉翔終於摘下那副偏執的「有色眼鏡」。他主動道歉並釋懷，體認到雖然醫療體系存在害群之馬，但那不代表整間醫院。從此，他放下了仇恨的重擔，與夏雨珊並肩作戰，守護每一條不該被謊言掩蓋的生命。
+                            在洛聖都醫院那冰冷的長廊中，黃曉翔總是帶著尖銳的偏見注視著同事夏雨珊。對他而言，夏家經營的醫院是害死母親的兇手，他深信那家人毫無醫德，甚至故意隱瞞母親術中的藥物不適。帶著這份恨意，他化身為最嚴苛的監督者，處處刁難夏雨珊，試圖拆穿對方專業外表下的「偽善」。
+
+                            然而，一座維持十年的仇恨堡壘，卻在整理父親遺物時徹底崩塌。黃曉翔翻出了一份勾選「無家族病史」的告知書與鉅額保險單，真相如冷水澆頭：母親並非死於醫療疏失，而是死於家族遺傳的惡性高熱。為了詐領保險金，父親刻意對醫生隱匿了這項致命風險，讓手術台成了合法的行刑場。
+
+                            醫德敗壞的從非夏家醫院，而是玩弄人性與專業的親生父親。看著在急診室揮汗救人的夏雨珊，黃曉翔終於摘下那副偏執的「有色眼鏡」。他主動道歉並釋懷，體認到雖然醫療體系存在害群之馬，但那不代表整間醫院。從此，他放下了仇恨的重擔，與夏雨珊並肩作戰，守護每一條不該被謊言掩蓋的生命。
                         </p>
                         <a href="https://docs.google.com/document/d/1jFiF4PEt9r1hEExQ1UtEOe4i8dKHP5F-CY7YrsRbLi4/edit?usp=sharing
                                                                                                                                         "
                             target="_blank" class="btn btn-primary mt-3">查看角色完整故事</a>
                     </div>
                 </div>
-            
+
                 <h5 class="mt-4">RP 回憶：</h5>
                 <div class="row g-3">
+                    <div class="col-md-4">
+                        <div class="image-container">
+                            <img src="./img/SpotLight/image27.png" alt="回憶2">
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="image-container">
+                            <img src="./img/SpotLight/image26.png" alt="回憶2">
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="image-container">
+                            <img src="./img/SpotLight/image25.png" alt="回憶2">
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="image-container">
+                            <img src="./img/SpotLight/image24.png" alt="回憶2">
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="image-container">
+                            <img src="./img/SpotLight/image23.png" alt="回憶2">
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="image-container">
+                            <img src="./img/SpotLight/image22.png" alt="回憶2">
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="image-container">
+                            <img src="./img/SpotLight/image21.png" alt="回憶2">
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="image-container">
+                            <img src="./img/SpotLight/image20.png" alt="回憶2">
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="image-container">
+                            <img src="./img/SpotLight/image19.png" alt="回憶2">
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="image-container">
+                            <img src="./img/SpotLight/image18.png" alt="回憶2">
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="image-container">
+                            <img src="./img/SpotLight/image17.png" alt="回憶2">
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="image-container">
+                            <img src="./img/SpotLight/image16.png" alt="回憶2">
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="image-container">
+                            <img src="./img/SpotLight/image15.png" alt="回憶2">
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="image-container">
+                            <img src="./img/SpotLight/image14.png" alt="回憶2">
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="image-container">
+                            <img src="./img/SpotLight/image13.png" alt="回憶2">
+                        </div>
+                    </div>
                     <div class="col-md-4">
                         <div class="image-container">
                             <img src="./img/SpotLight/image12.png" alt="回憶2">
@@ -477,22 +608,23 @@
                 <h3>神秘小鎮</h3>
                 <div class="card mb-4 flex-md-row shadow-sm h-md-250">
                     <div class="col-md-4">
-                        <img class="bd-placeholder-img card-img-left img-fluid" src="./img/神秘/2026-03-06_002056.png" alt="小翔">
+                        <img class="bd-placeholder-img card-img-left img-fluid" src="./img/神秘/2026-03-06_002056.png"
+                            alt="小翔">
                     </div>
                     <div class="col-md-8 p-3 d-flex flex-column">
                         <strong class="mb-2 text-primary">黃曉翔 - 友善人</strong>
                         <p class="mb-auto">
                             學會照顧自己，也因此養成細心與體貼的習慣。學生時期成績穩定，對生物與健康教育特別有興趣，卻也格外在意他人評價，一句無心的批評都能讓他反覆思索許久。
-                            
+
                             高中畢業後，他就讀醫護相關科系，最高學歷為醫學技術與緊急救護相關學士學位。在校期間通過EMT各級訓練，最終考取台灣 EMT-P
                             資格。真正改變他性格的是高中時目睹的一場重大車禍——當時他嘗試協助止血與報案，卻因能力不足只能旁觀等待救護車到來。那種無力感深深刻在心裡，也讓他下定決心投入緊急醫療體系。
-                            
+
                             進入第一線後，他在高壓環境中磨出冷靜與專業，卻也對自己愈發苛刻。一次出勤因現場干擾導致判斷遲疑，讓他對「不夠好」產生強烈自責，自此更加壓抑情緒。當壓力累積到難以承受時，他選擇暫時離開城市，來到這座城鎮旅行沉澱，想釐清自己究竟是在追逐使命，還是在逃避那份無力。
                         </p>
-                        
+
                     </div>
                 </div>
-            
+
                 <h5 class="mt-4">RP 回憶：</h5>
                 <div class="row g-3">
                     <div class="col-md-4">
@@ -517,20 +649,21 @@
                         <strong class="mb-2 text-primary">蘇承翔 - 副院長</strong>
                         <p class="mb-auto">
                             蘇承翔，新竹人，與蘇零是龍鳳胎，只差一分鐘。傳聞裡，是姐姐先伸手，他才跟著來到這個世界。兩人自小並肩成長，後來一起北上，就讀國立臺灣大學醫學院。蘇零選擇小兒科，溫柔而果斷；他進入急診醫學科，站在最混亂、也最貼近生死的地方。
-                            
+
                             對承翔而言，人生的順位很清楚——第一是姐姐，其次才是患者與醫院。他不是把病人放低，而是把自己放在姐姐之後。他始終認為，自己存在的意義，是替她穩住第一線，讓她能放心向前。她在樓上決策方向，他在樓下守住秩序；她承擔整座醫院的重量，他替她擋住最直接的風浪。
-                            
+
                             他有情感障礙，不擅長表達溫度，也不擅長解釋心意。於是他把一切互動都視為工作的一部分。對下屬的提醒、玩笑、沉默與退讓，在他眼裡都是管理的一環。他不是沒脾氣，只是明白情緒若先於判斷，現場就會失控。
-                            
+
                             有人挑釁他「有種就開除」，他並非不敢，而是不願讓權力成為第一手段。開除很快，培養很慢；衝突很直接，信任卻難重建。他真正擔心的，不是犯錯，而是有人把這份工作看得太輕。
-                            
+
                             承翔很少談理想，只談責任。若要他為自己下註解，他大概會平靜地說——他不是為了掌聲站在急診，而是為了讓蘇零少一點後顧之憂。只要姐姐還在前面，他就會在後面，安靜地撐著。
                         </p>
                         <a href="https://docs.google.com/document/d/1YtzjYSDuKLXf4Uc3zTL6-rK4Ap19R7T0DmIXw63sagA/edit?usp=sharing
-                                                                                        " target="_blank" class="btn btn-primary mt-3">查看角色完整故事</a>
+                                                                                        " target="_blank"
+                            class="btn btn-primary mt-3">查看角色完整故事</a>
                     </div>
                 </div>
-            
+
                 <h5 class="mt-4">RP 回憶：</h5>
                 <div class="row g-3">
                     <div class="col-md-4">
@@ -691,10 +824,11 @@
                             或許他無法改變整個世界，但至少，他能成為這座城市某些人的希望光芒。
                         </p>
                         <a href="https://docs.google.com/document/d/1B2EjFlOFrQmxqKlfMGXyQ0tiHLurpg24vN8ojH4-QaQ/edit?usp=sharing
-                                                                " target="_blank" class="btn btn-primary mt-3">查看角色完整故事</a>
+                                                                " target="_blank"
+                            class="btn btn-primary mt-3">查看角色完整故事</a>
                     </div>
                 </div>
-            
+
                 <h5 class="mt-4">RP 回憶：</h5>
                 <div class="row g-3">
                     <div class="col-md-4">
@@ -782,7 +916,7 @@
                             <img src="./img/熟悉/2BW6it0aaf4Y.png" alt="回憶14">
                         </div>
                     </div>
-            
+
                     <div class="col-md-4">
                         <div class="image-container">
                             <img src="./img/熟悉/raw.png" alt="回憶14">
@@ -831,10 +965,11 @@
                             黃曉翔深信：只要堅持下去，Exogen 將見證他的成長，而他，也將成為這座高科技城市醫療發展的重要一環。
                         </p>
                         <a href="https://docs.google.com/document/d/1XiYPoCQZURIKmGomgJn-w6SQk2Yh2OzzPQtCyTvf59g/edit?usp=sharing
-                                                                            " target="_blank" class="btn btn-primary mt-3">查看角色完整故事</a>
+                                                                            " target="_blank"
+                            class="btn btn-primary mt-3">查看角色完整故事</a>
                     </div>
                 </div>
-            
+
                 <h5 class="mt-4">RP 回憶：</h5>
                 <div class="row g-3">
                     <div class="col-md-4">
@@ -963,7 +1098,7 @@
                                                     " target="_blank" class="btn btn-primary mt-3">查看角色完整故事</a>
                     </div>
                 </div>
-            
+
                 <h5 class="mt-4">RP 回憶：</h5>
                 <div class="row g-3">
                     <div class="col-md-4">
@@ -1103,7 +1238,7 @@
                 </div>
 
                 <h5 class="mt-4">RP 回憶：</h5>
-                
+
             </div>
             <div class="tab-pane fade" id="server9" role="tabpane9">
                 <h3>ZAC</h3>
@@ -2006,7 +2141,7 @@
                     <option value="drowning">溺水</option>
                     <option value="electric_shock_minimal">觸電</option>
                 </select>
-                
+
                 <div id="injuryDetails" class="injury-details"></div>
                 <div id="sopDisclaimerContainer" style="display: none;">
                     <div class="sop-disclaimer"
@@ -2037,7 +2172,7 @@
                         <li><strong>瞳孔大小：</strong> 約 2 - 4 mm，對光反應靈敏</li>
                     </ul>
                 </div>
-                
+
             </div>
         </div>
         <!-- Bootstrap -->
