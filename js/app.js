@@ -136,7 +136,7 @@ const CaseAsst = {
     },
     async cp() { await copy(this.out); notify('病例已複製'); }
   },
-  template: `<Modal title="SOAP 病例小助手" @close="$emit('close')">
+  template: `<Modal title="SOAP 病例小助手" dark @close="$emit('close')">
     <div class="form"><div class="col">
       <div><label>S　傷患主訴</label><input type="text" v-model="s" placeholder="例如：胸口中彈、意識不清"></div>
       <div><label>受傷原因 / 環境</label><select v-model="reason"><option value="">— 請選擇 —</option><optgroup v-for="g in reasons" :key="g[0]" :label="g[0]"><option v-for="r in g[1]" :key="r">{{ r }}</option></optgroup></select></div>
