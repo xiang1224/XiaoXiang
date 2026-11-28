@@ -33,19 +33,49 @@ const VITALS = [['心跳 (HR)', '60 - 100 bpm'], ['呼吸 (RR)', '12 - 20 次/�
 
 /* ---------- 彈窗外框 ---------- */
 const Modal = {
-  props: ['title', 'dark'], emits: ['close'],
-  template: `<div class="overlay" @click.self="$emit('close')"><section class="sheet" :class="{console: dark}" role="dialog" aria-modal="true">
+  props: ['title', 'dark', 'cls'], emits: ['close'],
+  template: `<div class="overlay" @click.self="$emit('close')"><section class="sheet" :class="[{console: dark}, cls]" role="dialog" aria-modal="true">
     <header><h2>{{ title }}</h2><button class="x" @click="$emit('close')" aria-label="關閉"><i class="fas fa-xmark"></i></button></header>
     <div class="sheet-body"><slot /></div></section></div>`
 };
 
 /* ---------- 大眾傷勢 SOP ---------- */
+// 傷勢分類：[群組名稱, 圖示, [SOP key...]]；沒列到的項目會自動歸入「其他」
+const SOP_GROUPS = [
+  ['外傷・傷口', 'fa-bandage', ['bleeding', 'laceration', 'foreign', 'stab_wound', 'animal_bite']],
+  ['槍傷', 'fa-crosshairs', ['gsw_graze', 'bullet', 'gsw_surgery']],
+  ['骨骼・關節', 'fa-bone', ['sprain', 'dislocation', 'fracture']],
+  ['燒燙傷・理化', 'fa-fire', ['burn1', 'burn2', 'burn3', 'chemical_exposure', 'electric_shock_minimal']],
+  ['胸腹・顱腦手術', 'fa-heart-pulse', ['pneumothorax', 'thoracotomyexploration', 'tamponade_plus', 'laparotomy', 'craniotomy']],
+  ['急症・中毒', 'fa-kit-medical', ['cardiac_arrest', 'anaphylaxis', 'overdose', 'lavage', 'hypoglycemia', 'seizure', 'drowning']]
+];
 const Sop = {
   components: { Modal }, emits: ['close'],
-  data: () => ({ ver: null, type: '', line: 0, lines: [], vs: false, labels: SOP_LABELS, vitals: VITALS }),
-  computed: { html() { return this.ver && this.type ? SOP_DATA[this.ver][this.type] : ''; } },
-  watch: { html() { this.$nextTick(this.scan); } },
+  data: () => ({ ver: null, type: '', q: '', picking: false, line: 0, lines: [], vs: false, labels: SOP_LABELS, vitals: VITALS }),
+  computed: {
+    html() { return this.ver && this.type ? SOP_DATA[this.ver][this.type] : ''; },
+    showPick() { return !this.type || this.picking; },
+    groups() {
+      const q = this.q.trim().toLowerCase(), L = this.labels, used = new Set(), out = [];
+      const ok = k => !q || L[k].toLowerCase().includes(q) || k.toLowerCase().includes(q);
+      SOP_GROUPS.forEach(([name, icon, keys]) => {
+        const ks = keys.filter(k => k in L); ks.forEach(k => used.add(k));
+        const f = ks.filter(ok); if (f.length) out.push({ name, icon, items: f.map(k => [k, L[k]]) });
+      });
+      const rest = Object.keys(L).filter(k => !used.has(k) && ok(k));
+      if (rest.length) out.push({ name: '其他', icon: 'fa-notes-medical', items: rest.map(k => [k, L[k]]) });
+      return out;
+    },
+    curIcon() { const g = SOP_GROUPS.find(g => g[2].includes(this.type)); return g ? g[1] : 'fa-notes-medical'; },
+    pct() { return this.lines.length ? ((this.line + 1) / this.lines.length) * 100 : 0; }
+  },
+  watch: {
+    html() { this.$nextTick(this.scan); },
+    showPick(v) { if (v) this.lines = []; else this.$nextTick(this.scan); }
+  },
   methods: {
+    choose(k) { this.type = k; this.picking = false; this.q = ''; if (document.activeElement) document.activeElement.blur(); },
+    reset() { this.ver = null; this.type = ''; this.q = ''; this.picking = false; this.lines = []; },
     scan() {
       this.lines = []; const root = this.$refs.body; if (!root) return;
       root.querySelectorAll('li,p').forEach(el => { if (/^\/(me|do|ame)/.test(el.textContent.trim())) { el.classList.add('cmd'); this.lines.push(el); } });
@@ -56,10 +86,11 @@ const Sop = {
       const el = this.lines[this.line]; if (el) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     },
     async copyLine() { const el = this.lines[this.line]; if (el) { await copy(el.textContent.trim()); notify('已複製指令'); } },
-    step(d) { const n = this.lines.length; this.line = (this.line + d + n) % n; this.mark(); },
+    step(d) { const n = this.lines.length; if (!n) return; this.line = (this.line + d + n) % n; this.mark(); },
     onClick(e) { const i = this.lines.indexOf(e.target.closest('.cmd')); if (i >= 0) { this.line = i; this.mark(); this.copyLine(); } },
     onKey(e) {
       if (!this.lines.length || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+      if (document.activeElement.closest && document.activeElement.closest('.cmdbar')) return;
       const k = e.key;
       if (k === 'Enter') { e.preventDefault(); this.copyLine(); this.step(1); }
       else if (k === 'ArrowDown') { e.preventDefault(); this.step(1); }
@@ -70,24 +101,39 @@ const Sop = {
   },
   mounted() { document.addEventListener('keydown', this.onKey); },
   unmounted() { document.removeEventListener('keydown', this.onKey); },
-  template: `<Modal title="大眾傷勢 SOP" dark @close="$emit('close')">
+  template: `<Modal title="大眾傷勢 SOP" dark cls="sop" @close="$emit('close')">
     <div v-if="!ver" class="pick">
-      <button @click="ver='me'"><b>角色動作版</b><small>詳盡行為描述（/me）</small></button>
-      <button @click="ver='do'"><b>系統狀態版</b><small>自動化邏輯指令（/do）</small></button>
+      <button @click="ver='me'"><i class="fas fa-user-nurse ico"></i><span class="tag">/me</span><b>角色動作版</b><small>詳盡行為描述，適合在對話欄逐行表演</small><span class="go">選擇此版本 <i class="fas fa-arrow-right"></i></span></button>
+      <button @click="ver='do'"><i class="fas fa-microchip ico"></i><span class="tag">/do</span><b>系統狀態版</b><small>自動化邏輯指令，描述狀態與處置結果</small><span class="go">選擇此版本 <i class="fas fa-arrow-right"></i></span></button>
     </div>
     <template v-else>
-      <div class="bar">
-        <select v-model="type" @change="$event.target.blur()"><option value="">請選擇傷勢項目</option><option v-for="(l, k) in labels" :key="k" :value="k">{{ l }}</option></select>
-        <button class="btn ghost" @click="ver=null; type=''">切換版本（{{ ver==='me' ? '/me' : '/do' }}）</button>
+      <div class="sop-top">
+        <button class="vbadge" @click="reset" title="切換版本"><span>{{ ver==='me' ? '/me' : '/do' }}</span><small>切換版本</small><i class="fas fa-arrows-rotate"></i></button>
+        <label v-if="showPick" class="sbox"><i class="fas fa-magnifying-glass"></i><input type="text" v-model="q" placeholder="搜尋傷勢項目，例如：骨折、槍傷、燒燙傷"></label>
+        <div v-else class="cur-inj"><i class="fas" :class="curIcon"></i><b>{{ labels[type] }}</b><button class="btn ghost" @click="picking=true">更換傷勢</button></div>
       </div>
-      <div v-if="!type" class="hint">
-        <p><b>快速複製</b>：點任一行指令即可複製並標示為目前行。</p>
-        <p><kbd>Enter</kbd> 複製並跳下一行　<kbd>Space</kbd> 只複製　<kbd>↑</kbd><kbd>↓</kbd> 換行　<kbd>Esc</kbd> 回第一行</p>
+      <div v-if="showPick" class="inj-groups">
+        <div v-for="g in groups" :key="g.name" class="inj-group">
+          <h4><i class="fas" :class="g.icon"></i>{{ g.name }}<small>{{ g.items.length }}</small></h4>
+          <div class="inj-grid"><button v-for="it in g.items" :key="it[0]" class="inj" :class="{on: it[0]===type}" @click="choose(it[0])">{{ it[1] }}</button></div>
+        </div>
+        <p v-if="!groups.length" class="muted">找不到與「{{ q }}」相關的傷勢項目。</p>
+        <div class="keys"><b>快速複製</b><span>點任一行指令即可複製並標示為目前行</span>
+          <span><kbd>Enter</kbd> 複製並跳下一行</span><span><kbd>Space</kbd> 只複製</span><span><kbd>↑</kbd><kbd>↓</kbd> 換行</span><span><kbd>Esc</kbd> 回第一行</span></div>
       </div>
-      <div v-else ref="body" class="sop-body" v-html="html" @click="onClick"></div>
+      <template v-else>
+        <div v-if="lines.length" class="cmdbar">
+          <span class="cnt">第 <b>{{ line + 1 }}</b> / {{ lines.length }} 行</span>
+          <div class="prog"><i :style="{width: pct + '%'}"></i></div>
+          <button @mousedown.prevent @click="step(-1)" aria-label="上一行"><i class="fas fa-chevron-up"></i></button>
+          <button @mousedown.prevent @click="step(1)" aria-label="下一行"><i class="fas fa-chevron-down"></i></button>
+          <button class="copy" @mousedown.prevent @click="copyLine"><i class="fas fa-copy"></i> 複製此行</button>
+        </div>
+        <div ref="body" class="sop-body" v-html="html" @click="onClick"></div>
+      </template>
       <p class="note">本處置流程僅供 Roleplay (RP) 情境模擬使用，不代表現實專業醫療建議。現實中遇到緊急情況，請立即就醫。</p>
-      <button class="btn ghost" style="margin-top:14px" @click="vs=!vs">{{ vs ? '隱藏' : '顯示' }}生理素質範圍</button>
-      <ul v-if="vs" class="vs"><li v-for="v in vitals" :key="v[0]"><b>{{ v[0] }}：</b>{{ v[1] }}</li></ul>
+      <button class="btn ghost vs-btn" @click="vs=!vs"><i class="fas fa-heart-pulse"></i> {{ vs ? '隱藏' : '顯示' }}生理素質範圍</button>
+      <ul v-if="vs" class="vs"><li v-for="v in vitals" :key="v[0]"><b>{{ v[0] }}</b>{{ v[1] }}</li></ul>
     </template></Modal>`
 };
 
@@ -119,9 +165,10 @@ const REASONS = [['外傷類', ['跌倒/擦撞', '拳頭/鈍器毆打', '刀械/
 const SIGNS = { '擦挫傷': '{p}表皮紅腫滲血', '骨折': '{p}明顯畸形且活動受限', '骨裂': '{p}觸壓痛劇烈且腫脹', '低血糖': '意識模糊、冒冷汗且手腳發抖', '扭傷': '{p}關節腫脹、活動時劇痛且皮下瘀血', '嗆水': '劇烈咳嗽、呼吸急促且肺部有囉音', '銳器劃傷': '{p}傷口邊緣整齊並持續滲血', '撕裂傷': '{p}傷口不規則裂開且有深層組織外露', '皮下瘀青': '{p}呈現圓形大面積瘀血，觸診局部壓痛明顯', '輕微觸電': '{p}可見一至二度類灼傷紅斑，局部伴隨麻木與刺痛感' };
 const CaseAsst = {
   components: { Modal }, emits: ['close'],
-  data: () => ({ s: '', reason: '', sel: {}, extra: [], out: '', parts: PARTS, reasons: REASONS, types: Object.keys(MEDICAL_DATA.pLibrary) }),
+  data: () => ({ s: '', reason: '', sel: Object.fromEntries(PARTS.map(p => [p, ''])), extra: [], out: '', rep: null, parts: PARTS, reasons: REASONS, types: Object.keys(MEDICAL_DATA.pLibrary) }),
+  computed: { n() { return PARTS.filter(p => this.sel[p]).length; } },
   methods: {
-    reset() { this.s = ''; this.reason = ''; this.sel = {}; this.extra = []; this.out = ''; },
+    reset() { this.s = ''; this.reason = ''; this.sel = Object.fromEntries(PARTS.map(p => [p, ''])); this.extra = []; this.out = ''; this.rep = null; },
     gen() {
       const inj = PARTS.filter(p => this.sel[p]).map(p => [p, this.sel[p]]);
       if (!inj.length) return notify('請至少選一個受傷部位');
@@ -133,18 +180,37 @@ const CaseAsst = {
       }
       this.extra.forEach(x => steps.add(x)); if (this.extra.length) edu.add('請留意疫苗接種處有無紅腫熱痛，如有過敏反應請立即回診。');
       this.out = `S：主訴${this.s || '患處疼痛'}\nO：檢查發現${o.join('；')}\nA：${a.join(' 合併 ')}${this.reason ? ` (原因：${this.reason})` : ''}\nP：${[...steps].join(' → ')}\n(衛教：${edu.size ? [...edu].join('；') : '請遵照醫囑休息，如有不適隨時回診。'})`;
+      this.rep = { s: '主訴' + (this.s || '患處疼痛'), o: '檢查發現' + o.join('；'), a: a.join(' 合併 ') + (this.reason ? ` (原因：${this.reason})` : ''), p: [...steps], e: edu.size ? [...edu] : ['請遵照醫囑休息，如有不適隨時回診。'] };
+      this.$nextTick(() => { const el = this.$refs.rep; if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); });
     },
     async cp() { await copy(this.out); notify('病例已複製'); }
   },
-  template: `<Modal title="SOAP 病例小助手" dark @close="$emit('close')">
-    <div class="form"><div class="col">
-      <div><label>S　傷患主訴</label><input type="text" v-model="s" placeholder="例如：胸口中彈、意識不清"></div>
-      <div><label>受傷原因 / 環境</label><select v-model="reason"><option value="">— 請選擇 —</option><optgroup v-for="g in reasons" :key="g[0]" :label="g[0]"><option v-for="r in g[1]" :key="r">{{ r }}</option></optgroup></select></div>
-      <div><label>額外處置 / 疫苗</label><div class="checks"><label><input type="checkbox" v-model="extra" value="施打破傷風疫苗 (Tetanus)"> 破傷風</label><label><input type="checkbox" v-model="extra" value="施打狂犬病疫苗 (Rabies)"> 狂犬病</label></div></div>
-    </div><div><label style="font-weight:700">A　傷勢細節（依部位選擇）</label><div class="parts">
-      <div v-for="p in parts" :key="p"><span>{{ p }}</span><select v-model="sel[p]"><option value="">無</option><option v-for="t in types" :key="t">{{ t }}</option></select></div></div></div></div>
-    <div class="acts"><button class="btn" @click="gen"><i class="fas fa-wand-magic-sparkles"></i> 產生報告</button><button class="btn ghost" @click="reset">重設</button></div>
-    <div v-if="out" class="report"><header>診斷完成<button class="btn" @click="cp"><i class="fas fa-copy"></i> 複製報告</button></header><pre>{{ out }}</pre>
+  template: `<Modal title="SOAP 病例小助手" cls="soap" @close="$emit('close')">
+    <div class="soap-grid">
+      <div class="soap-col">
+        <section class="card"><h4><span class="sl">S</span>傷患主訴</h4><input type="text" v-model="s" placeholder="例如：胸口中彈、意識不清"></section>
+        <section class="card"><h4><span class="ic"><i class="fas fa-location-crosshairs"></i></span>受傷原因 / 環境<small v-if="reason" class="cnt">{{ reason }}</small></h4>
+          <div v-for="g in reasons" :key="g[0]" class="rgroup"><small>{{ g[0] }}</small>
+            <div class="opts"><button v-for="r in g[1]" :key="r" type="button" class="opt" :class="{on: reason===r}" @click="reason = reason===r ? '' : r">{{ r }}</button></div></div></section>
+        <section class="card"><h4><span class="ic"><i class="fas fa-syringe"></i></span>額外處置 / 疫苗</h4>
+          <div class="checks"><label class="chk"><input type="checkbox" v-model="extra" value="施打破傷風疫苗 (Tetanus)"> 破傷風</label><label class="chk"><input type="checkbox" v-model="extra" value="施打狂犬病疫苗 (Rabies)"> 狂犬病</label></div></section>
+      </div>
+      <section class="card a-card"><h4><span class="sl">A</span>傷勢細節<small class="cnt">已選 {{ n }} / {{ parts.length }} 處</small></h4>
+        <p class="sub">依部位選擇傷勢類型，相同類型會自動合併成同一筆診斷。</p>
+        <div class="parts"><div v-for="p in parts" :key="p" class="part" :class="{on: sel[p]}"><span>{{ p }}</span>
+          <select v-model="sel[p]"><option value="">無</option><option v-for="t in types" :key="t">{{ t }}</option></select></div></div></section>
+    </div>
+    <div class="soap-acts"><button class="btn ghost" @click="reset"><i class="fas fa-rotate-left"></i> 重設</button><button class="btn" @click="gen"><i class="fas fa-wand-magic-sparkles"></i> 產生報告</button></div>
+    <div v-if="rep" ref="rep" class="report">
+      <header><span><i class="fas fa-circle-check"></i> 診斷完成</span><button class="btn" @click="cp"><i class="fas fa-copy"></i> 複製報告</button></header>
+      <dl class="rep">
+        <div class="rep-row"><dt>S</dt><dd><small>主訴</small>{{ rep.s.replace(/^主訴/, '') }}</dd></div>
+        <div class="rep-row"><dt>O</dt><dd><small>檢查發現</small>{{ rep.o.replace(/^檢查發現/, '') }}</dd></div>
+        <div class="rep-row"><dt>A</dt><dd><small>診斷</small>{{ rep.a }}</dd></div>
+        <div class="rep-row"><dt>P</dt><dd><small>處置流程</small><ol v-if="rep.p.length" class="steps"><li v-for="(x, i) in rep.p" :key="i"><span>{{ x }}</span></li></ol><span v-else class="muted">（此傷勢尚無對應處置流程）</span></dd></div>
+        <div class="rep-row edu"><dt><i class="fas fa-book-medical"></i></dt><dd><small>衛教</small><ul><li v-for="(x, i) in rep.e" :key="i">{{ x }}</li></ul></dd></div>
+      </dl>
+      <details class="raw"><summary>純文字內容（複製的版本）</summary><pre>{{ out }}</pre></details>
       <p class="note" style="margin:0">此報告僅供 Roleplay 醫療用途使用</p></div></Modal>`
 };
 

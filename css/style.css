@@ -1322,510 +1322,991 @@ main h3::before {
     }
 }
 
-/* =========================================================
-   MEDICAL PANELS REDESIGN — SOP + SOAP Case Assistant
-   Visual enhancement only; existing data and interactions retained.
-   ========================================================= */
-.sheet.console {
-    --ink: #f6e9eb;
-    --mute: #b18f95;
-    --card: #10090b;
-    --paper: #190d10;
-    --line: #51202a;
-    --teal: #ff4657;
-    --teal-s: rgba(255, 70, 87, .12);
-    width: min(1120px, 100%);
-    border: 1px solid rgba(255, 70, 87, .55);
-    border-radius: 18px;
-    background: radial-gradient(ellipse at 92% 0%, rgba(255, 46, 61, .11), transparent 34%), var(--card);
-    box-shadow: 0 28px 90px rgba(0, 0, 0, .72), 0 0 42px rgba(255, 46, 61, .16);
-    overflow: hidden;
+/* =====================================================================
+   大眾傷勢 SOP／SOAP 病例小助手 版面優化
+   （所有規則都限定在 .sheet.sop / .sheet.soap 之內，不影響其他彈窗）
+   ===================================================================== */
+
+/* ---------- 共用：彈窗外框 ---------- */
+.sheet.sop,
+.sheet.soap {
+    width: min(1040px, 100%)
 }
 
-.sheet.console>header {
-    position: relative;
-    padding: 20px 26px;
-    background: linear-gradient(110deg, #2a0d13, #16090c 68%, #210b10);
-    border-bottom: 1px solid rgba(255, 70, 87, .28);
+.sheet.sop>header,
+.sheet.soap>header {
+    padding: 14px 22px;
+    background: linear-gradient(90deg, rgba(255, 46, 61, .18), transparent 65%);
+    border-bottom: 1px solid rgba(255, 46, 61, .35)
 }
 
-.sheet.console>header::before {
-    content: "MEDICAL RESPONSE SYSTEM  /  FIELD TERMINAL";
-    display: block;
-    margin-bottom: 5px;
-    color: #ff7580;
-    font: 600 .66rem/1.3 var(--mono);
-    letter-spacing: .16em;
-}
-
-.sheet.console h2 {
-    color: #fff3f4;
-    font: 700 1.45rem/1.3 var(--sans);
-    letter-spacing: .03em;
-}
-
-.sheet.console .x {
-    color: #f7dfe2;
-    border-color: rgba(255, 120, 130, .28);
-    background: rgba(255, 255, 255, .04);
-    transition: .2s ease;
-}
-
-.sheet.console .x:hover {
-    color: white;
-    background: #c51e31;
-    border-color: #ff6472;
-    transform: rotate(90deg);
-}
-
-.sheet.console .sheet-body {
-    padding: 24px 26px 28px;
-}
-
-.sheet.console select,
-.sheet.console input[type="text"],
-.sheet.console input:not([type]) {
-    color: var(--ink);
-    background: #160b0e;
-    border: 1px solid #55232d;
-    border-radius: 10px;
-    min-height: 44px;
-}
-
-.sheet.console select:focus,
-.sheet.console input:focus {
-    outline: none;
-    border-color: #ff5968;
-    box-shadow: 0 0 0 3px rgba(255, 70, 87, .13);
-}
-
-.sheet.console .pick {
-    gap: 16px;
-}
-
-.sheet.console .pick button {
-    position: relative;
-    min-height: 126px;
-    padding: 22px 22px 20px 76px;
-    border: 1px solid #51202a;
-    border-radius: 15px;
-    background: linear-gradient(135deg, rgba(255, 70, 87, .10), rgba(255, 255, 255, .015) 58%), #160b0e;
-    overflow: hidden;
-}
-
-.sheet.console .pick button::before {
-    position: absolute;
-    left: 22px;
-    top: 25px;
-    display: grid;
-    place-items: center;
-    width: 38px;
-    height: 38px;
-    border-radius: 12px;
-    color: #ff6572;
-    background: rgba(255, 70, 87, .13);
-    border: 1px solid rgba(255, 70, 87, .3);
-    font: 700 1rem var(--mono);
-}
-
-.sheet.console .pick button:first-child::before {
-    content: "/me";
-}
-
-.sheet.console .pick button:last-child::before {
-    content: "/do";
-}
-
-.sheet.console .pick button:hover {
-    transform: translateY(-2px);
-    border-color: #ff5363;
-    background: linear-gradient(135deg, rgba(255, 70, 87, .18), rgba(255, 255, 255, .025)), #1b0c10;
-    box-shadow: 0 12px 28px rgba(0, 0, 0, .25), 0 0 20px rgba(255, 46, 61, .09);
-}
-
-.sheet.console .pick b {
-    color: #fff1f2;
-    font-size: 1.08rem;
-    margin-bottom: 5px;
-}
-
-.sheet.console .pick small {
-    color: #b9959a;
-    line-height: 1.6;
-}
-
-.sheet.console .bar {
-    align-items: center;
-    padding: 12px;
-    border: 1px solid rgba(255, 70, 87, .18);
-    border-radius: 14px;
-    background: rgba(255, 255, 255, .025);
-}
-
-.sheet.console .bar select {
-    min-height: 46px;
-    font-weight: 600;
-}
-
-.sheet.console .btn {
-    min-height: 42px;
-    border-radius: 10px;
-    color: #fff !important;
-    background: linear-gradient(135deg, #f04455, #b9142a);
-    border: 1px solid #ff5968;
-    box-shadow: 0 5px 16px rgba(190, 20, 42, .18);
-}
-
-.sheet.console .btn:hover {
-    filter: brightness(1.12);
-    transform: translateY(-1px);
-    box-shadow: 0 8px 22px rgba(190, 20, 42, .26);
-}
-
-.sheet.console .btn.ghost {
-    color: #ff8a94 !important;
-    background: rgba(255, 70, 87, .07);
-    border-color: rgba(255, 90, 105, .35);
-    box-shadow: none;
-}
-
-.sheet.console .hint {
-    border: 1px dashed #67303a;
-    border-radius: 14px;
-    padding: 18px 20px;
-    background: linear-gradient(135deg, rgba(255, 70, 87, .07), transparent 75%), #150a0d;
-    color: #c5a6aa;
-}
-
-.sheet.console .hint p:first-child {
-    color: #f3dadd;
-    font-weight: 600;
-}
-
-.sheet.console kbd {
-    color: #ffb0b7;
-    background: #260f15;
-    border: 1px solid #63303b;
-    border-radius: 6px;
-    padding: 2px 7px;
-    box-shadow: inset 0 -2px rgba(0, 0, 0, .25);
-}
-
-/* SOP dashboard */
-.sheet.console .clinical-dashboard {
-    border: 1px solid #55232d;
-    border-radius: 15px;
-    background: #11090c;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, .2);
-}
-
-.sheet.console .status-header,
-.sheet.console .status-header.trauma,
-.sheet.console .status-header.emergency {
-    position: relative;
-    padding: 20px 22px;
-    gap: 10px;
-    background: linear-gradient(110deg, #641724, #351018 68%, #210b10);
-    border-bottom: 1px solid rgba(255, 125, 135, .2);
-}
-
-.sheet.console .status-header.trauma {
-    background: linear-gradient(110deg, #74202b, #3a1019 70%, #210b10);
-}
-
-.sheet.console .status-header.emergency {
-    background: linear-gradient(110deg, #713014, #3b1a0d 70%, #210b10);
-}
-
-.sheet.console .status-badge {
-    padding: 4px 10px;
-    color: #ffd7da;
-    border-color: rgba(255, 190, 195, .35);
-    background: rgba(255, 255, 255, .07);
-    font: 600 .68rem var(--mono);
-    letter-spacing: .08em;
-}
-
-.sheet.console .status-header h2 {
-    width: 100%;
-    font: 700 1.22rem/1.45 var(--sans);
-    color: #fff4f5;
-}
-
-.sheet.console .dashboard-grid {
-    grid-template-columns: minmax(220px, .78fr) minmax(0, 1.6fr);
-    gap: 0;
-}
-
-.sheet.console .panel {
-    padding: 20px 22px;
-}
-
-.sheet.console .panel.pre-hospital {
-    background: linear-gradient(180deg, rgba(255, 70, 87, .055), transparent 65%);
-}
-
-.sheet.console .panel.in-hospital {
-    background: rgba(255, 255, 255, .012);
-    border-left: 1px solid #49202a;
-}
-
-.sheet.console .panel h3 {
+.sheet.sop>header h2,
+.sheet.soap>header h2 {
     display: flex;
     align-items: center;
-    gap: 9px;
-    margin: 0 0 16px;
-    padding: 0 0 12px;
-    color: #ffe3e6;
-    border: 0;
-    border-bottom: 1px solid rgba(255, 105, 117, .2);
-    font: 700 1rem var(--sans);
+    gap: 12px;
+    margin: 0
 }
 
-.sheet.console .procedure-box strong {
-    display: block;
-    margin: 18px 0 9px;
-    padding: 8px 11px;
-    color: #ff9da6;
-    border-left: 3px solid #ff4657;
-    border-radius: 0 8px 8px 0;
-    background: rgba(255, 70, 87, .075);
-    font-size: .9rem;
+.sheet.sop>header h2::before,
+.sheet.soap>header h2::before {
+    content: "";
+    width: 20px;
+    height: 10px;
+    background: var(--red);
+    box-shadow: 0 0 12px var(--red);
+    clip-path: polygon(0 0, 100% 0, calc(100% - 7px) 100%, 0 100%)
 }
 
-.sheet.console .procedure-box strong:first-child {
-    margin-top: 0;
+.sheet.sop .x:hover,
+.sheet.soap .x:hover {
+    border-color: var(--red);
+    color: var(--red);
+    box-shadow: 0 0 12px rgba(255, 46, 61, .4)
 }
 
-.sheet.console .procedure-box p,
-.sheet.console .panel>ul li {
+.sheet.sop .sheet-body,
+.sheet.soap .sheet-body {
+    padding: 22px 24px 26px
+}
+
+.sheet.sop .muted,
+.sheet.soap .muted {
+    color: var(--mute)
+}
+
+/* ---------- SOP：版本選擇 ---------- */
+.sheet.sop .pick {
+    gap: 18px
+}
+
+.sheet.sop .pick button {
     position: relative;
-    margin: 7px 0;
-    padding: 8px 11px;
-    color: #dfcbd0;
-    border: 1px solid rgba(255, 255, 255, .045);
-    border-radius: 9px;
-    background: rgba(255, 255, 255, .025);
-    overflow-wrap: anywhere;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-height: 190px;
+    padding: 26px 26px 22px;
+    overflow: hidden;
+    border-radius: 4px;
+    border-color: #4a1a20;
+    background: linear-gradient(155deg, rgba(255, 46, 61, .14), rgba(255, 46, 61, .02) 60%);
+    transition: transform .18s, box-shadow .18s, border-color .18s
 }
 
-.sheet.console .procedure-box p.cmd,
-.sheet.console .panel>ul li.cmd {
-    padding-left: 34px;
-    border-left: 2px solid transparent;
-    color: #e9d9dc;
-    cursor: pointer;
-    font: .82rem/1.7 var(--mono);
+.sheet.sop .pick button:hover {
+    transform: translateY(-3px);
+    border-color: var(--red);
+    box-shadow: 0 0 24px rgba(255, 46, 61, .35)
 }
 
-.sheet.console .procedure-box p.cmd::before,
-.sheet.console .panel>ul li.cmd::before {
-    content: "›";
+.sheet.sop .pick .ico {
     position: absolute;
-    left: 13px;
-    color: #ff6876;
-    font-weight: 700;
+    right: 20px;
+    top: 18px;
+    font-size: 3.4rem;
+    color: var(--red);
+    opacity: .14
 }
 
-.sheet.console .procedure-box p.cmd:hover,
-.sheet.console .panel>ul li.cmd:hover {
-    border-color: rgba(255, 90, 105, .35);
-    background: rgba(255, 70, 87, .09);
+.sheet.sop .pick .tag {
+    font: 600 2rem/1.1 var(--mono);
+    color: var(--red);
+    text-shadow: 0 0 14px rgba(255, 46, 61, .55)
 }
 
-.sheet.console .procedure-box p.cmd.on,
-.sheet.console .panel>ul li.cmd.on {
-    color: #fff;
-    border-color: #ff5968;
-    border-left: 3px solid #ff7580;
-    background: linear-gradient(90deg, rgba(190, 20, 42, .58), rgba(255, 70, 87, .13));
-    box-shadow: inset 0 0 18px rgba(255, 70, 87, .08);
+.sheet.sop .pick b {
+    margin-top: 6px;
+    font-size: 1.2rem
 }
 
-.sheet.console .note {
-    border-left-color: #ff5968;
-    border-radius: 0 9px 9px 0;
-    background: rgba(255, 70, 87, .055);
-    color: #bfa5aa;
-    line-height: 1.7;
-}
-
-.sheet.console .vs {
-    padding: 14px 16px;
-    border: 1px solid #51202a;
-    border-radius: 12px;
-    background: #150a0d;
-}
-
-.sheet.console .vs li {
-    padding: 7px 0;
-    color: #d9c4c8;
-    border-bottom-color: rgba(255, 255, 255, .08);
-}
-
-/* SOAP case assistant */
-.sheet.console .form {
-    gap: 18px;
-    align-items: start;
-}
-
-.sheet.console .form>.col,
-.sheet.console .form>div:last-child {
-    min-width: 0;
-    padding: 18px;
-    border: 1px solid #51202a;
-    border-radius: 15px;
-    background: linear-gradient(145deg, rgba(255, 70, 87, .055), transparent 60%), #140a0d;
-}
-
-.sheet.console .form .col>div {
-    padding-bottom: 14px;
-    border-bottom: 1px solid rgba(255, 255, 255, .07);
-}
-
-.sheet.console .form .col>div:last-child {
-    padding-bottom: 0;
-    border-bottom: 0;
-}
-
-.sheet.console .form label {
-    color: #f2dfe2;
-    margin-bottom: 9px;
+.sheet.sop .pick small {
     font-size: .9rem;
+    line-height: 1.5
 }
 
-.sheet.console .form label[style] {
-    display: block;
-    margin: 0 0 12px;
-    font-size: 1rem;
+.sheet.sop .pick .go {
+    margin-top: auto;
+    padding-top: 14px;
+    font-size: .85rem;
+    color: var(--red);
+    letter-spacing: .05em
 }
 
-.sheet.console .form input[type="text"] {
+.sheet.sop .pick button:hover .go i {
+    transform: translateX(4px)
+}
+
+.sheet.sop .pick .go i {
+    transition: transform .18s
+}
+
+/* ---------- SOP：上方列（版本徽章／搜尋／目前傷勢） ---------- */
+.sheet.sop .sop-top {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 18px
+}
+
+.sheet.sop .vbadge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    border: 1px solid var(--red);
+    border-radius: 4px;
+    background: rgba(255, 46, 61, .12);
+    cursor: pointer;
+    transition: box-shadow .18s
+}
+
+.sheet.sop .vbadge:hover {
+    box-shadow: 0 0 14px rgba(255, 46, 61, .45)
+}
+
+.sheet.sop .vbadge span {
+    font: 600 1.05rem var(--mono);
+    color: var(--red)
+}
+
+.sheet.sop .vbadge small {
+    color: var(--mute);
+    font-size: .8rem
+}
+
+.sheet.sop .vbadge i {
+    color: var(--mute);
+    font-size: .8rem
+}
+
+.sheet.sop .sbox {
+    flex: 1;
+    min-width: 220px;
+    position: relative;
+    display: block
+}
+
+.sheet.sop .sbox i {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--mute);
+    pointer-events: none
+}
+
+.sheet.sop .sbox input {
     width: 100%;
-    padding: 11px 13px;
+    padding: 11px 14px 11px 40px;
+    border-radius: 4px
 }
 
-.sheet.console .checks {
-    gap: 8px;
+.sheet.sop .sbox input:focus {
+    border-color: var(--red);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(255, 46, 61, .2)
 }
 
-.sheet.console .checks label {
-    padding: 9px 12px;
-    color: #d8c2c6;
-    background: #1a0d11;
-    border: 1px solid #51202a;
-    border-radius: 10px;
+.sheet.sop .cur-inj {
+    flex: 1;
+    min-width: 220px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 8px 6px 16px;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--red);
+    border-radius: 4px;
+    background: var(--paper)
 }
 
-.sheet.console .checks label:has(input:checked) {
-    color: #fff;
-    border-color: #ff5968;
-    background: rgba(255, 70, 87, .13);
+.sheet.sop .cur-inj>i {
+    color: var(--red)
 }
 
-.sheet.console .checks input {
-    accent-color: #ff4657;
+.sheet.sop .cur-inj b {
+    flex: 1;
+    min-width: 0;
+    font-size: 1.02rem
 }
 
-.sheet.console .parts {
+.sheet.sop .cur-inj .btn {
+    padding: 6px 16px;
+    font-size: .88rem
+}
+
+/* ---------- SOP：傷勢挑選（分組卡片） ---------- */
+.sheet.sop .inj-groups {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 9px;
-    max-height: 390px;
-    padding: 12px;
-    border: 1px solid #51202a;
-    border-radius: 12px;
-    background: #10090b;
+    gap: 22px
 }
 
-.sheet.console .parts>div {
-    grid-template-columns: 66px minmax(0, 1fr);
+.sheet.sop .inj-group h4 {
+    display: flex;
+    align-items: center;
     gap: 8px;
-    padding: 7px;
-    border: 1px solid rgba(255, 255, 255, .055);
-    border-radius: 9px;
-    background: rgba(255, 255, 255, .025);
+    margin: 0 0 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px dashed var(--line);
+    font: 700 .92rem var(--serif);
+    letter-spacing: .08em;
+    color: var(--ink)
 }
 
-.sheet.console .parts>div span {
-    color: #d9bfc4;
-    font-size: .84rem;
-    font-weight: 600;
+.sheet.sop .inj-group h4 i {
+    color: var(--red);
+    width: 1.2em;
+    text-align: center
 }
 
-.sheet.console .parts select {
+.sheet.sop .inj-group h4 small {
+    margin-left: auto;
+    padding: 0 8px;
+    border-radius: 99px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    color: var(--mute);
+    font: 500 .75rem var(--mono)
+}
+
+.sheet.sop .inj-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 8px
+}
+
+.sheet.sop .inj {
+    text-align: left;
+    padding: 11px 14px;
+    border: 1px solid var(--line);
+    border-left: 3px solid transparent;
+    border-radius: 4px;
+    background: var(--paper);
+    cursor: pointer;
+    font-size: .92rem;
+    line-height: 1.4;
+    transition: background .15s, border-color .15s, transform .15s
+}
+
+.sheet.sop .inj:hover {
+    border-color: var(--red);
+    background: rgba(255, 46, 61, .09);
+    transform: translateX(2px)
+}
+
+.sheet.sop .inj.on {
+    border-color: var(--red);
+    background: rgba(255, 46, 61, .18);
+    font-weight: 700
+}
+
+.sheet.sop .keys {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    align-items: center;
+    padding: 12px 16px;
+    border: 1px dashed var(--line);
+    border-radius: 4px;
+    color: var(--mute);
+    font-size: .85rem
+}
+
+.sheet.sop .keys b {
+    color: var(--red);
+    letter-spacing: .06em
+}
+
+/* ---------- SOP：指令操作列（捲動時固定在上方） ---------- */
+.sheet.sop .cmdbar {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding: 9px 12px;
+    border: 1px solid #5a1d24;
+    border-radius: 4px;
+    background: rgba(13, 6, 7, .94);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, .45)
+}
+
+.sheet.sop .cmdbar .cnt {
+    font: .85rem var(--mono);
+    white-space: nowrap;
+    color: var(--mute)
+}
+
+.sheet.sop .cmdbar .cnt b {
+    color: var(--red);
+    font-size: 1.05rem
+}
+
+.sheet.sop .cmdbar .prog {
+    flex: 1;
+    min-width: 40px;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--line);
+    overflow: hidden
+}
+
+.sheet.sop .cmdbar .prog i {
+    display: block;
+    height: 100%;
+    background: var(--red);
+    box-shadow: 0 0 8px var(--red);
+    transition: width .2s
+}
+
+.sheet.sop .cmdbar button {
+    height: 34px;
+    min-width: 36px;
+    padding: 0 10px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--paper);
+    cursor: pointer;
+    white-space: nowrap
+}
+
+.sheet.sop .cmdbar button:hover {
+    border-color: var(--red)
+}
+
+.sheet.sop .cmdbar .copy {
+    background: var(--red);
+    border-color: var(--red);
+    color: #fff;
+    font-weight: 700
+}
+
+/* ---------- SOP：處置面板 ---------- */
+.sheet.sop .clinical-dashboard {
+    border-color: #4a1a20;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, .015)
+}
+
+.sheet.sop .status-header {
+    padding: 16px 20px;
+    gap: 14px;
+    border-bottom: 1px solid rgba(255, 46, 61, .4);
+    background: linear-gradient(90deg, #4a1118, #26090d)
+}
+
+.sheet.sop .status-header.trauma {
+    background: linear-gradient(90deg, #7a1018, #2b0a0e)
+}
+
+.sheet.sop .status-header.emergency {
+    background: linear-gradient(90deg, #8a3a08, #2d1405)
+}
+
+.sheet.sop .status-header h2 {
+    font-size: 1.15rem;
+    line-height: 1.35
+}
+
+.sheet.sop .status-badge {
+    padding: 2px 12px;
+    background: rgba(255, 255, 255, .12);
+    font: 600 .72rem var(--mono);
+    letter-spacing: .08em;
+    text-transform: uppercase
+}
+
+.sheet.sop .dashboard-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr)
+}
+
+.sheet.sop .panel {
+    padding: 18px 20px 20px
+}
+
+.sheet.sop .panel.pre-hospital {
+    background: rgba(255, 159, 67, .035)
+}
+
+.sheet.sop .panel.in-hospital {
+    border-left-color: #4a1a20;
+    background: rgba(255, 46, 61, .03)
+}
+
+.sheet.sop .panel h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 12px;
+    padding: 0 0 9px;
+    border-bottom: 1px dashed var(--line);
+    font-size: .98rem
+}
+
+/* 先重設舊規則，避免衛教卡片裡的粗體標籤被撐成獨立一行 */
+.sheet.sop .procedure-box strong {
+    display: inline;
+    margin: 0;
+    color: inherit
+}
+
+.sheet.sop .procedure-box>strong {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 20px 0 6px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    font-size: .9rem;
+    letter-spacing: .04em;
+    color: var(--ink)
+}
+
+.sheet.sop .procedure-box>strong::before {
+    content: "";
+    flex: none;
+    width: 4px;
+    height: 15px;
+    background: var(--red);
+    box-shadow: 0 0 8px rgba(255, 46, 61, .7)
+}
+
+.sheet.sop .procedure-box>strong:first-child {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0
+}
+
+/* 指令行：加上流水號，點擊整行複製 */
+.sheet.sop .sop-body {
+    counter-reset: cmd
+}
+
+.sheet.sop .cmd {
+    position: relative;
+    counter-increment: cmd;
+    margin: 4px 0;
+    padding: 7px 12px 7px 42px;
+    border-left-width: 3px;
+    background: rgba(255, 255, 255, .03);
+    transition: background .12s
+}
+
+.sheet.sop .cmd::before {
+    content: counter(cmd, decimal-leading-zero);
+    position: absolute;
+    left: 11px;
+    top: 8px;
+    font-size: .7rem;
+    color: var(--mute)
+}
+
+.sheet.sop .cmd:hover {
+    background: rgba(255, 46, 61, .11)
+}
+
+.sheet.sop .cmd.on {
+    background: #b3121f;
+    box-shadow: 0 0 16px rgba(255, 46, 61, .35)
+}
+
+.sheet.sop .cmd.on::before {
+    color: #ffd3d6
+}
+
+/* 院後衛教卡片（資料內為行內樣式，這裡只微調圓角與標籤） */
+.sheet.sop .sop-body div[style*="234, 179, 8"] {
+    border-radius: 4px !important
+}
+
+.sheet.sop .sop-body ul[style] li strong {
+    color: #facc15
+}
+
+/* ---------- SOP：底部說明與生理素質 ---------- */
+.sheet.sop .note,
+.sheet.soap .note {
+    border-left-color: var(--red);
+    border-radius: 0 4px 4px 0
+}
+
+.sheet.sop .vs-btn {
+    margin-top: 14px
+}
+
+.sheet.sop .vs {
+    columns: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 8px;
+    margin-top: 14px
+}
+
+.sheet.sop .vs li {
+    padding: 10px 14px;
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--red);
+    border-radius: 4px;
+    background: var(--paper);
+    font-size: .92rem
+}
+
+.sheet.sop .vs li b {
+    display: block;
+    margin-bottom: 2px;
+    color: var(--mute);
+    font-size: .76rem;
+    font-weight: 500;
+    letter-spacing: .06em
+}
+
+/* ---------- SOAP：表單卡片 ---------- */
+.sheet.soap .soap-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 16px;
+    align-items: start
+}
+
+.sheet.soap .soap-col {
+    display: flex;
+    flex-direction: column;
+    gap: 16px
+}
+
+.sheet.soap .card {
+    position: relative;
+    padding: 16px 18px 18px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: rgba(255, 255, 255, .02)
+}
+
+.sheet.soap .card h4 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 12px;
+    font-size: 1rem
+}
+
+.sheet.soap .card .cnt {
+    margin-left: auto;
+    padding: 1px 10px;
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    background: var(--paper);
+    color: var(--mute);
+    font: 500 .76rem var(--mono)
+}
+
+.sheet.soap .card .sub {
+    margin: -4px 0 12px;
+    color: var(--mute);
+    font-size: .85rem
+}
+
+.sheet.soap .card input[type=text] {
     width: 100%;
-    min-height: 38px;
-    padding: 7px 9px;
-    font-size: .84rem;
+    padding: 11px 14px;
+    border-radius: 4px
 }
 
-.sheet.console .acts {
+.sheet.soap input:focus,
+.sheet.soap select:focus {
+    border-color: var(--red);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(255, 46, 61, .2)
+}
+
+.sheet.soap .sl,
+.sheet.soap .ic {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    color: #fff;
+    background: var(--red);
+    clip-path: polygon(0 0, 100% 0, 100% 70%, 70% 100%, 0 100%);
+    box-shadow: 0 0 12px rgba(255, 46, 61, .5)
+}
+
+.sheet.soap .sl {
+    font: 700 .95rem var(--mono)
+}
+
+.sheet.soap .ic {
+    font-size: .8rem;
+    background: #3a1318;
+    color: var(--red);
+    box-shadow: none
+}
+
+/* 受傷原因：改成可點選的標籤 */
+.sheet.soap .rgroup+.rgroup {
+    margin-top: 12px
+}
+
+.sheet.soap .rgroup>small {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--mute);
+    font-size: .76rem;
+    letter-spacing: .12em
+}
+
+.sheet.soap .opts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px
+}
+
+.sheet.soap .opt {
+    padding: 5px 13px;
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    background: var(--paper);
+    cursor: pointer;
+    font-size: .88rem;
+    transition: background .15s, border-color .15s
+}
+
+.sheet.soap .opt:hover {
+    border-color: var(--red)
+}
+
+.sheet.soap .opt.on {
+    background: var(--red);
+    border-color: var(--red);
+    color: #fff;
+    font-weight: 700;
+    box-shadow: 0 0 10px rgba(255, 46, 61, .45)
+}
+
+/* 疫苗勾選 */
+.sheet.soap .checks {
+    gap: 8px
+}
+
+.sheet.soap .chk {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 8px 16px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--paper);
+    font-weight: 500;
+    cursor: pointer;
+    transition: background .15s, border-color .15s
+}
+
+.sheet.soap .chk input {
+    accent-color: var(--red);
+    width: 16px;
+    height: 16px;
+    margin: 0
+}
+
+.sheet.soap .chk:hover {
+    border-color: var(--red)
+}
+
+.sheet.soap .chk:has(input:checked) {
+    border-color: var(--red);
+    background: rgba(255, 46, 61, .15);
+    font-weight: 700
+}
+
+/* 部位：兩欄卡片，已選取的會亮起 */
+.sheet.soap .parts {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 8px;
+    max-height: none;
+    padding: 0;
+    border: 0;
+    overflow: visible
+}
+
+.sheet.soap .parts .part {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    padding: 10px 12px 12px;
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--line);
+    border-radius: 4px;
+    background: var(--paper);
+    transition: border-color .15s, background .15s
+}
+
+.sheet.soap .parts .part>span {
+    font-size: .8rem;
+    letter-spacing: .1em;
+    color: var(--mute)
+}
+
+.sheet.soap .parts .part select {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 4px;
+    font-size: .9rem
+}
+
+.sheet.soap .parts .part.on {
+    border-color: #6b2029;
+    border-top-color: var(--red);
+    background: rgba(255, 46, 61, .1)
+}
+
+.sheet.soap .parts .part.on>span {
+    color: var(--ink);
+    font-weight: 700
+}
+
+.sheet.soap .parts .part.on select {
+    border-color: var(--red)
+}
+
+/* ---------- SOAP：動作列 ---------- */
+.sheet.soap .soap-acts {
+    position: sticky;
+    bottom: 0;
+    z-index: 4;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
     margin-top: 18px;
-    padding-top: 16px;
-    border-top: 1px solid rgba(255, 255, 255, .07);
+    padding: 14px 0 2px;
+    background: linear-gradient(transparent, var(--card) 40%)
 }
 
-.sheet.console .report {
-    border: 1px solid #63303b;
-    border-radius: 14px;
-    background: #11090c;
-    box-shadow: 0 12px 28px rgba(0, 0, 0, .22);
+.sheet.soap .soap-acts .btn {
+    min-width: 132px
 }
 
-.sheet.console .report header {
-    padding: 13px 16px;
-    color: #ffe6e9;
-    background: linear-gradient(90deg, rgba(255, 70, 87, .14), rgba(255, 255, 255, .025));
-    border-bottom: 1px solid rgba(255, 90, 105, .18);
+/* ---------- SOAP：報告（S／O／A／P 分列） ---------- */
+.sheet.soap .report {
+    margin-top: 22px;
+    border: 1px solid #5a1d24;
+    border-left: 5px solid var(--red);
+    border-radius: 4px;
+    box-shadow: 0 0 22px rgba(255, 46, 61, .12)
 }
 
-.sheet.console .report pre {
-    padding: 19px;
-    color: #e9d6da;
-    font: .88rem/1.9 var(--mono);
-    overflow-wrap: anywhere;
+.sheet.soap .report>header {
+    padding: 12px 16px;
+    background: linear-gradient(90deg, rgba(255, 46, 61, .2), var(--paper) 70%)
 }
 
+.sheet.soap .report>header i {
+    margin-right: 6px;
+    color: var(--red)
+}
+
+.sheet.soap .rep {
+    display: block;
+    margin: 0
+}
+
+.sheet.soap .rep-row {
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr);
+    gap: 14px;
+    padding: 14px 18px;
+    border-top: 1px solid var(--line)
+}
+
+.sheet.soap .rep-row dt {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    font: 700 1.05rem var(--mono);
+    color: #fff;
+    background: var(--red);
+    clip-path: polygon(0 0, 100% 0, 100% 70%, 70% 100%, 0 100%)
+}
+
+.sheet.soap .rep-row.edu dt {
+    background: #3a1318;
+    color: var(--red);
+    font-size: .95rem
+}
+
+.sheet.soap .rep-row dd {
+    margin: 0;
+    min-width: 0;
+    line-height: 1.75;
+    overflow-wrap: anywhere
+}
+
+.sheet.soap .rep-row dd>small {
+    display: block;
+    margin-bottom: 2px;
+    color: var(--mute);
+    font-size: .74rem;
+    letter-spacing: .14em
+}
+
+.sheet.soap .steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 0;
+    align-items: center;
+    margin: 4px 0 0;
+    padding: 0;
+    list-style: none
+}
+
+.sheet.soap .steps li {
+    display: flex;
+    align-items: center
+}
+
+.sheet.soap .steps li span {
+    padding: 3px 11px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--paper);
+    font-size: .9rem
+}
+
+.sheet.soap .steps li:not(:last-child)::after {
+    content: "›";
+    margin: 0 8px;
+    color: var(--red);
+    font-weight: 700
+}
+
+.sheet.soap .rep-row.edu ul {
+    margin: 4px 0 0;
+    padding-left: 18px
+}
+
+.sheet.soap .rep-row.edu li {
+    margin: 2px 0;
+    color: #e6d6d8;
+    font-size: .93rem
+}
+
+.sheet.soap .raw {
+    border-top: 1px solid var(--line)
+}
+
+.sheet.soap .raw summary {
+    padding: 10px 18px;
+    color: var(--mute);
+    font-size: .82rem;
+    cursor: pointer
+}
+
+.sheet.soap .raw summary:hover {
+    color: var(--ink)
+}
+
+.sheet.soap .raw pre {
+    margin: 0;
+    padding: 4px 18px 16px;
+    white-space: pre-wrap;
+    font: .88rem/1.8 var(--mono);
+    color: #cdb8bb
+}
+
+.sheet.soap .report .note {
+    border-radius: 0
+}
+
+/* ---------- 手機版 ---------- */
 @media(max-width:820px) {
-    .sheet.console {
-        border-radius: 0;
+
+    .sheet.sop .sheet-body,
+    .sheet.soap .sheet-body {
+        padding: 16px 14px 22px
     }
 
-    .sheet.console>header {
-        padding: 17px 18px;
+    .sheet.sop .pick button {
+        min-height: 0
     }
 
-    .sheet.console .sheet-body {
-        padding: 16px 14px 22px;
+    .sheet.sop .pick .ico {
+        font-size: 2.6rem
     }
 
-    .sheet.console .dashboard-grid,
-    .sheet.console .form {
-        grid-template-columns: 1fr;
+    .sheet.sop .sop-top {
+        gap: 10px
     }
 
-    .sheet.console .panel.in-hospital {
-        border-left: 0;
-        border-top: 1px solid #49202a;
+    .sheet.sop .vbadge {
+        justify-content: center;
+        flex: 1 1 100%
     }
 
-    .sheet.console .parts {
-        grid-template-columns: 1fr;
-        max-height: 360px;
+    .sheet.sop .inj-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr))
     }
 
-    .sheet.console .pick button {
-        min-height: 110px;
+    .sheet.sop .cmdbar {
+        gap: 8px;
+        padding: 8px
     }
-}
 
-@media(prefers-reduced-motion:reduce) {
+    .sheet.sop .cmdbar .prog {
+        display: none
+    }
 
-    .sheet.console *,
-    .sheet.console *::before,
-    .sheet.console *::after {
-        transition: none !important;
-        animation: none !important;
+    .sheet.sop .cmdbar .cnt {
+        flex: 1
+    }
+
+    .sheet.sop .dashboard-grid {
+        grid-template-columns: 1fr
+    }
+
+    .sheet.sop .panel.in-hospital {
+        border-top-color: #4a1a20
+    }
+
+    .sheet.sop .cmd {
+        font-size: .82rem;
+        padding-left: 38px
+    }
+
+    .sheet.soap .soap-grid {
+        grid-template-columns: 1fr
+    }
+
+    .sheet.soap .parts {
+        grid-template-columns: 1fr 1fr
+    }
+
+    .sheet.soap .soap-acts {
+        padding-bottom: 6px
+    }
+
+    .sheet.soap .soap-acts .btn {
+        flex: 1;
+        min-width: 0
+    }
+
+    .sheet.soap .rep-row {
+        grid-template-columns: 30px minmax(0, 1fr);
+        gap: 10px;
+        padding: 12px 14px
+    }
+
+    .sheet.soap .rep-row dt {
+        width: 30px;
+        height: 30px
     }
 }
